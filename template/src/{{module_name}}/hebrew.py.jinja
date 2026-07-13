@@ -1,0 +1,16 @@
+{% if hebrew_text %}"""Hebrew text helpers: normalization for corpus work."""
+
+import unicodedata
+
+NIKUD = {chr(c) for c in range(0x0591, 0x05C8)}  # cantillation + vowel points
+
+
+def strip_nikud(text: str) -> str:
+    """Remove vowel points and cantillation marks."""
+    return "".join(ch for ch in text if ch not in NIKUD)
+
+
+def normalize(text: str) -> str:
+    """NFC-normalize and strip nikud — the standard prep for search indexing."""
+    return strip_nikud(unicodedata.normalize("NFC", text))
+{% endif %}

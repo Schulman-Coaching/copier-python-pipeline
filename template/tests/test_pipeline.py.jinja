@@ -1,0 +1,15 @@
+from pathlib import Path
+
+from {{ module_name }} import pipeline
+
+
+def test_emit_writes_file(tmp_path, monkeypatch):
+    monkeypatch.setattr(pipeline, "PROCESSED", tmp_path)
+    out = pipeline.emit("x.txt", "hello")
+    assert out.read_text(encoding="utf-8") == "hello"
+{% if hebrew_text %}
+
+def test_strip_nikud():
+    from {{ module_name }}.hebrew import normalize
+    assert normalize("בְּרֵאשִׁית") == "בראשית"
+{% endif %}

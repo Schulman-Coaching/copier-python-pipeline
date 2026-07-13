@@ -1,0 +1,29 @@
+project_name:
+  type: str
+  help: Human-readable project name (e.g. "Mishneh Torah Indexer")
+
+project_slug:
+  type: str
+  help: Directory / repo name
+  default: "{{ project_name | lower | replace(' ', '-') }}"
+
+module_name:
+  type: str
+  help: Python package name
+  default: "{{ project_slug | replace('-', '_') }}"
+
+description:
+  type: str
+  help: One-line description
+
+hebrew_text:
+  type: bool
+  help: Does this pipeline process Hebrew text? (adds RTL/normalization helpers)
+  default: true
+
+cli_tool:
+  type: bool
+  help: Expose a command-line entry point?
+  default: true
+
+_subdirectory: template

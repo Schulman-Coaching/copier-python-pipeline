@@ -1,0 +1,31 @@
+"""Core pipeline: ingest -> process -> emit.
+
+Convention: every stage reads from data/ and writes to data/processed/,
+never mutating inputs. Stages are plain functions, composable and testable.
+"""
+
+from pathlib import Path
+
+RAW = Path("data/raw")
+PROCESSED = Path("data/processed")
+
+
+def ingest(source: Path) -> list[Path]:
+    """Discover input files. Extend with real acquisition logic."""
+    return sorted(source.glob("*"))
+
+
+def process(path: Path) -> str:
+    """Transform one input. Replace with real logic."""
+    return path.read_text(encoding="utf-8")
+
+
+def emit(name: str, content: str) -> Path:
+    PROCESSED.mkdir(parents=True, exist_ok=True)
+    out = PROCESSED / name
+    out.write_text(content, encoding="utf-8")
+    return out
+
+
+def run() -> list[Path]:
+    return [emit(p.name, process(p)) for p in ingest(RAW)]

@@ -1,0 +1,21 @@
+# {{ project_name }}
+
+{{ description }}
+
+## Layout
+
+- `src/{{ module_name }}/pipeline.py` — ingest → process → emit stages
+{% if hebrew_text %}- `src/{{ module_name }}/hebrew.py` — nikud stripping, NFC normalization
+{% endif %}- `data/raw/` — inputs (never mutated) · `data/processed/` — outputs
+- `tests/` — pytest
+
+## Quickstart
+
+```bash
+uv sync
+{% if cli_tool %}uv run {{ project_slug }} run
+{% else %}uv run python -m {{ module_name }}.pipeline
+{% endif %}uv run pytest
+```
+
+Update this repo when the template evolves: `copier update`
